@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hibernate-configuration PUBLIC
+        "-//Hibernate/Hibernate Configuration DTD 3.0//EN"
+        "http://www.hibernate.org/dtd/hibernate-configuration-3.0.dtd">
+<hibernate-configuration>
+    <session-factory>
+        <!-- Database connection settings -->
+        <property name="hibernate.connection.driver_class">
+            org.postgresql.Driver
+        </property>
+        <property name="hibernate.connection.url">
+            jdbc:postgresql://localhost:5432/postgres
+        </property>
+        <property name="hibernate.connection.username">postgres</property>
+        <property name="hibernate.connection.password">l2hh4568</property>
+
+<!--        &lt;!&ndash; JDBC connection pool settings &ndash;&gt;-->
+<!--        <property name="hibernate.c3p0.min_size">5</property>-->
+<!--        <property name="hibernate.c3p0.max_size">20</property>-->
+
+        <!-- SQL dialect -->
+        <property name="hibernate.dialect">
+            org.hibernate.dialect.PostgreSQLDialect
+        </property>
+
+        <!-- Echo all executed SQL to stdout -->
+        <property name="hibernate.show_sql">true</property>
+<!--        <property name="hibernate.format_sql">true</property>-->
+
+        <!-- Auto-create tables -->
+        <property name="hibernate.hbm2ddl.auto">update</property>
+
+<!--        &lt;!&ndash; Entity mappings &ndash;&gt;-->
+<!--        <mapping class="com.example.entity.User"/>-->
+<!--        <mapping class="com.example.entity.Order"/>-->
+
+    </session-factory>
+</hibernate-configuration>
