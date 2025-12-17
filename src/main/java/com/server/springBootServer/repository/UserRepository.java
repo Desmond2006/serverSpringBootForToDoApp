@@ -19,6 +19,12 @@ public class UserRepository {
         }
     }
 
+    public User findById(Long id) {
+        try (Session session = HibernateSessionFactoryUtil.getSessionFactory().openSession()) {
+            return session.find(User.class, id);
+        }
+    }
+
     public void save(User user) {
         Session session = HibernateSessionFactoryUtil.getSessionFactory().openSession();
         Transaction tx1 = session.beginTransaction();

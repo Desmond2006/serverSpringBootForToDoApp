@@ -1,5 +1,4 @@
-package com.server.springBootServer.model;
-
+package com.server.springBootServer.dto;
 
 
 public class RegisterRequest {

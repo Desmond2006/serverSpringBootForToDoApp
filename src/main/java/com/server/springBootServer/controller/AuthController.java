@@ -1,7 +1,7 @@
 package com.server.springBootServer.controller;
 
-import com.server.springBootServer.model.LoginRequest;
-import com.server.springBootServer.model.RegisterRequest;
+import com.server.springBootServer.dto.LoginRequest;
+import com.server.springBootServer.dto.RegisterRequest;
 import com.server.springBootServer.model.User;
 import com.server.springBootServer.service.AuthService;
 import org.springframework.beans.factory.annotation.Autowired;

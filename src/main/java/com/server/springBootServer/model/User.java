@@ -3,20 +3,35 @@ package com.server.springBootServer.model;
 
 import jakarta.persistence.*;
 
+
+import java.util.ArrayList;
+import java.util.List;
+
 @Entity
 @Table(name = "users")
 public class User {
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
-    @Column(name = "username")
+
+    @Column(unique = true, nullable = false)
     private String username;
-    @Column(name = "email")
+
+    @Column(unique = true, nullable = false)
     private String email;
-    @Column(name = "password")
+
+    @Column(nullable = false)
     private String password;
 
-    // Конструкторы
+    @OneToMany(mappedBy = "user", cascade = CascadeType.ALL, orphanRemoval = true)
+    private List<Task> tasks = new ArrayList<>();
+
+    @OneToMany(mappedBy = "user", cascade = CascadeType.ALL, orphanRemoval = true)
+    private List<Note> notes = new ArrayList<>();
+
+    // Конструкторы, геттеры и сеттеры
+
     public User() {}
 
     public User(String username, String email, String password) {
@@ -25,8 +40,14 @@ public class User {
         this.password = password;
     }
 
+    // Геттеры и сеттеры для полей
+
     public Long getId() {
         return id;
+    }
+
+    public void setId(Long id) {
+        this.id = id;
     }
 
     public String getUsername() {
@@ -51,5 +72,21 @@ public class User {
 
     public void setPassword(String password) {
         this.password = password;
+    }
+
+    public List<Task> getTasks() {
+        return tasks;
+    }
+
+    public void setTasks(List<Task> tasks) {
+        this.tasks = tasks;
+    }
+
+    public List<Note> getNotes() {
+        return notes;
+    }
+
+    public void setNotes(List<Note> notes) {
+        this.notes = notes;
     }
 }
